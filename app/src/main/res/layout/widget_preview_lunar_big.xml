@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview for the Lunar widget (Big). Sample day:
+     16 Jan 2025 = lunar 十二月小, 十七. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="8dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="十二月小"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/widget_green" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="十七"
+        android:textSize="64sp"
+        android:textStyle="bold"
+        android:textColor="@color/widget_green" />
+</LinearLayout>

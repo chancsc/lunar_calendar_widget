@@ -57,9 +57,13 @@ class LunarDateTest {
     }
 
     @Test
-    fun `weekday lines are English, Malay, Chinese in order`() {
+    fun `weekday name in the chosen language only`() {
         // 1 = Sunday in java.util.Calendar.
-        assertEquals(listOf("Sunday", "Ahad", "星期日"), weekdayLines(1))
-        assertEquals(listOf("Thursday", "Khamis", "星期四"), weekdayLines(5))
+        assertEquals("Sunday", weekdayName(WidgetLanguage.ENGLISH, 1))
+        assertEquals("Ahad", weekdayName(WidgetLanguage.MALAY, 1))
+        assertEquals("星期日", weekdayName(WidgetLanguage.CHINESE, 1))
+        assertEquals("Thursday", weekdayName(WidgetLanguage.ENGLISH, 5))
+        assertEquals("Khamis", weekdayName(WidgetLanguage.MALAY, 5))
+        assertEquals("星期四", weekdayName(WidgetLanguage.CHINESE, 5))
     }
 }

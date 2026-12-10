@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview for the Weekday widget (Big). Sample day:
+     Thursday 16 Jan 2025, shown in English — the preview is static,
+     so it shows one language; the real widget shows the language
+     chosen in its config screen. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="8dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Thursday"
+        android:textSize="40sp"
+        android:textColor="?android:attr/textColorPrimary" />
+</LinearLayout>

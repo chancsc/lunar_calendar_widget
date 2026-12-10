@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview for the Gregorian widget (Medium), Design B
+     (spec v0.6): weekday on top, big day, month/year below.
+     Sample day: Thursday 16 Jan 2025. The real widget draws the
+     day number in Anton; the preview uses the system font bold
+     as the closest available stand-in. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="8dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Thursday"
+        android:textSize="14sp"
+        android:textColor="?android:attr/textColorPrimary" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="16"
+        android:textSize="52sp"
+        android:textStyle="bold"
+        android:textColor="@color/widget_green" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="January 2025"
+        android:textSize="14sp"
+        android:textColor="?android:attr/textColorPrimary" />
+</LinearLayout>

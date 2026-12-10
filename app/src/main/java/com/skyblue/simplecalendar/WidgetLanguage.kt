@@ -53,23 +53,15 @@ private val MONTHS_MS = arrayOf(
 
 /**
  * Weekday name for [dayOfWeek] (java.util.Calendar: 1 = Sunday ..
- * 7 = Saturday) in this language. The three lines of the Weekday
- * widget are this name in English, Malay and Chinese in turn —
- * see [weekdayLines] — so this is used for the Gregorian widget's
- * language-specific pieces, not for a single-language weekday.
+ * 7 = Saturday) in this language. Used by the Weekday widget (one
+ * line, in the chosen language) and by the Gregorian widget's
+ * language-specific pieces.
  */
 fun weekdayName(language: WidgetLanguage, dayOfWeek: Int): String = when (language) {
     WidgetLanguage.ENGLISH -> WEEKDAYS_EN[dayOfWeek - 1]
     WidgetLanguage.MALAY -> WEEKDAYS_MS[dayOfWeek - 1]
     WidgetLanguage.CHINESE -> WEEKDAYS_ZH[dayOfWeek - 1]
 }
-
-/** The Weekday widget's three stacked lines, in the order EN / MS / ZH. */
-fun weekdayLines(dayOfWeek: Int): List<String> = listOf(
-    WEEKDAYS_EN[dayOfWeek - 1],
-    WEEKDAYS_MS[dayOfWeek - 1],
-    WEEKDAYS_ZH[dayOfWeek - 1],
-)
 
 /**
  * Gregorian month + year label (spec v0.4):
