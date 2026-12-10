@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Refresh widgets after a reboot. No other permissions:
+         no network, no location, no storage. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_display_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SimpleCalendar"
+        tools:targetApi="34">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.SimpleCalendar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".WeekdayConfigActivity"
+            android:exported="true"
+            android:theme="@style/Theme.SimpleCalendar" />
+
+        <activity
+            android:name=".GregorianConfigActivity"
+            android:exported="true"
+            android:theme="@style/Theme.SimpleCalendar" />
+
+        <!-- Refresh on date / time / timezone change, reboot, and midnight. -->
+        <receiver
+            android:name=".WidgetRefreshReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="com.skyblue.simplecalendar.ACTION_MIDNIGHT_UPDATE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Weekday widgets -->
+        <receiver
+            android:name=".WeekdayMediumWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_weekday_medium_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/weekday_medium" />
+        </receiver>
+        <receiver
+            android:name=".WeekdayBigWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_weekday_big_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/weekday_big" />
+        </receiver>
+
+        <!-- Lunar widgets -->
+        <receiver
+            android:name=".LunarMediumWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_lunar_medium_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/lunar_medium" />
+        </receiver>
+        <receiver
+            android:name=".LunarBigWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_lunar_big_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/lunar_big" />
+        </receiver>
+
+        <!-- Gregorian widgets -->
+        <receiver
+            android:name=".GregorianMediumWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_gregorian_medium_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/gregorian_medium" />
+        </receiver>
+        <receiver
+            android:name=".GregorianBigWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_gregorian_big_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/gregorian_big" />
+        </receiver>
+    </application>
+</manifest>

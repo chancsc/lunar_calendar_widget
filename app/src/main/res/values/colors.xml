@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launcher icon background: widget green. -->
+    <color name="ic_launcher_background">#04A44A</color>
+    <!-- Widget green / red, sampled from Fei's calendar photos (spec v0.4). -->
+    <color name="widget_green">#04A44A</color>
+    <color name="widget_red">#F5260F</color>
+</resources>

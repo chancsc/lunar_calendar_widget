@@ -1,0 +1,27 @@
+# Simple Calendar — .gitignore
+# Secrets and environment files NEVER go in the repo.
+
+google-services.json
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+**/service-account*.json
+**/*service_account*.json
+.env
+.env.local
+local.properties
+
+build/
+.gradle/
+*.apk
+*.aab
+*.apks
+
+*.iml
+.idea/
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/

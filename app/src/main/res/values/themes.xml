@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- System chrome theme (the Compose theme lives in Theme.kt).
+         Primary is the widget green, sampled from Fei's calendar photos. -->
+    <style name="Theme.SimpleCalendar" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorPrimary">#04A44A</item>
+        <item name="android:colorPrimaryDark">#037A38</item>
+        <item name="android:colorAccent">#F5260F</item>
+        <item name="android:statusBarColor">#04A44A</item>
+    </style>
+</resources>
