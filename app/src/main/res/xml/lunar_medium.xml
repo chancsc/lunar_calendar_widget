@@ -8,6 +8,7 @@
     android:minResizeHeight="110dp"
     android:updatePeriodMillis="0"
     android:previewLayout="@layout/widget_preview_lunar_medium"
+    android:previewImage="@drawable/preview_image_lunar_medium"
     android:initialLayout="@layout/widget_image"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen" />

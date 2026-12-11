@@ -121,7 +121,9 @@ object WidgetRenderer {
     ) {
         val text = weekdayName(language, dayOfWeek)
         val paint = paint(Typeface.DEFAULT, neutralColor(dark))
-        fit(paint, text, w * 0.92f, h * 0.32f)
+        // One line in a short strip (spec v0.7: 1 row tall), so size
+        // the text to the height; fit() shrinks it if it is too wide.
+        fit(paint, text, w * 0.92f, h * 0.55f)
         drawCentred(canvas, paint, text, w / 2f, h * 0.52f)
     }
 
