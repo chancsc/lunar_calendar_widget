@@ -4,13 +4,10 @@
 
     <string name="widget_weekday_small_label">Simple Calendar – Weekday (Small)</string>
     <string name="widget_weekday_medium_label">Simple Calendar – Weekday (Medium)</string>
-    <string name="widget_weekday_big_label">Simple Calendar – Weekday (Big)</string>
     <string name="widget_lunar_small_label">Simple Calendar – Lunar (Small)</string>
     <string name="widget_lunar_medium_label">Simple Calendar – Lunar (Medium)</string>
-    <string name="widget_lunar_big_label">Simple Calendar – Lunar (Big)</string>
     <string name="widget_gregorian_small_label">Simple Calendar – Gregorian (Small)</string>
     <string name="widget_gregorian_medium_label">Simple Calendar – Gregorian (Medium)</string>
-    <string name="widget_gregorian_big_label">Simple Calendar – Gregorian (Big)</string>
 
     <string name="info_title">Simple Calendar</string>
     <string name="info_how_to_title">How to add a widget</string>

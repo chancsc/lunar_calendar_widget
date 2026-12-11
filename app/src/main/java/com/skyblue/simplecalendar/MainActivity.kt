@@ -155,13 +155,10 @@ class MainActivity : ComponentActivity() {
         val providers = listOf(
             WeekdaySmallWidgetProvider::class.java to "Weekday",
             WeekdayMediumWidgetProvider::class.java to "Weekday",
-            WeekdayBigWidgetProvider::class.java to "Weekday",
             LunarSmallWidgetProvider::class.java to "Lunar",
             LunarMediumWidgetProvider::class.java to "Lunar",
-            LunarBigWidgetProvider::class.java to "Lunar",
             GregorianSmallWidgetProvider::class.java to "Gregorian",
             GregorianMediumWidgetProvider::class.java to "Gregorian",
-            GregorianBigWidgetProvider::class.java to "Gregorian",
         )
         for ((provider, name) in providers) {
             val (kind, size) = WidgetUpdater.kindAndSizeFor(provider)
@@ -177,11 +174,7 @@ class MainActivity : ComponentActivity() {
                     appWidgetId = id,
                     kind = kind,
                     size = size,
-                    label = "$name — ${when (size) {
-                        WidgetRenderer.Size.SMALL -> "Small"
-                        WidgetRenderer.Size.MEDIUM -> "Medium"
-                        WidgetRenderer.Size.BIG -> "Big"
-                    }}",
+                    label = "$name — ${if (size == WidgetRenderer.Size.SMALL) "Small" else "Medium"}",
                     languageText = languageText,
                 )
             }

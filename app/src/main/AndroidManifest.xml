@@ -71,17 +71,6 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/weekday_medium" />
         </receiver>
-        <receiver
-            android:name=".WeekdayBigWidgetProvider"
-            android:exported="true"
-            android:label="@string/widget_weekday_big_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/weekday_big" />
-        </receiver>
 
         <!-- Lunar widgets -->
         <receiver
@@ -106,17 +95,6 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/lunar_medium" />
         </receiver>
-        <receiver
-            android:name=".LunarBigWidgetProvider"
-            android:exported="true"
-            android:label="@string/widget_lunar_big_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/lunar_big" />
-        </receiver>
 
         <!-- Gregorian widgets -->
         <receiver
@@ -140,17 +118,6 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/gregorian_medium" />
-        </receiver>
-        <receiver
-            android:name=".GregorianBigWidgetProvider"
-            android:exported="true"
-            android:label="@string/widget_gregorian_big_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/gregorian_big" />
         </receiver>
     </application>
 </manifest>

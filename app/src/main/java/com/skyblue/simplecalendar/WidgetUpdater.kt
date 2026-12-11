@@ -24,13 +24,10 @@ object WidgetUpdater {
     private val ALL_PROVIDERS = listOf(
         WeekdaySmallWidgetProvider::class.java,
         WeekdayMediumWidgetProvider::class.java,
-        WeekdayBigWidgetProvider::class.java,
         LunarSmallWidgetProvider::class.java,
         LunarMediumWidgetProvider::class.java,
-        LunarBigWidgetProvider::class.java,
         GregorianSmallWidgetProvider::class.java,
         GregorianMediumWidgetProvider::class.java,
-        GregorianBigWidgetProvider::class.java,
     )
 
     fun updateWidget(
@@ -71,7 +68,6 @@ object WidgetUpdater {
         for (provider in listOf(
             WeekdaySmallWidgetProvider::class.java,
             WeekdayMediumWidgetProvider::class.java,
-            WeekdayBigWidgetProvider::class.java,
         )) {
             for (id in manager.getAppWidgetIds(ComponentName(context, provider))) {
                 if (WidgetPrefs.hasLanguage(context, id)) {
@@ -98,20 +94,14 @@ object WidgetUpdater {
                 WidgetRenderer.Kind.WEEKDAY to WidgetRenderer.Size.SMALL
             WeekdayMediumWidgetProvider::class.java.name ->
                 WidgetRenderer.Kind.WEEKDAY to WidgetRenderer.Size.MEDIUM
-            WeekdayBigWidgetProvider::class.java.name ->
-                WidgetRenderer.Kind.WEEKDAY to WidgetRenderer.Size.BIG
             LunarSmallWidgetProvider::class.java.name ->
                 WidgetRenderer.Kind.LUNAR to WidgetRenderer.Size.SMALL
             LunarMediumWidgetProvider::class.java.name ->
                 WidgetRenderer.Kind.LUNAR to WidgetRenderer.Size.MEDIUM
-            LunarBigWidgetProvider::class.java.name ->
-                WidgetRenderer.Kind.LUNAR to WidgetRenderer.Size.BIG
             GregorianSmallWidgetProvider::class.java.name ->
                 WidgetRenderer.Kind.GREGORIAN to WidgetRenderer.Size.SMALL
             GregorianMediumWidgetProvider::class.java.name ->
                 WidgetRenderer.Kind.GREGORIAN to WidgetRenderer.Size.MEDIUM
-            GregorianBigWidgetProvider::class.java.name ->
-                WidgetRenderer.Kind.GREGORIAN to WidgetRenderer.Size.BIG
             else -> throw IllegalArgumentException("Unknown widget provider: $className")
         }
 

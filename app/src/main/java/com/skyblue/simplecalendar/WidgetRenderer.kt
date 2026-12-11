@@ -24,7 +24,7 @@ object WidgetRenderer {
     const val RED = "#F5260F"
 
     enum class Kind { WEEKDAY, LUNAR, GREGORIAN }
-    enum class Size { SMALL, MEDIUM, BIG }
+    enum class Size { SMALL, MEDIUM }
 
     private var anton: Typeface? = null
     private var notoBlack: Typeface? = null
@@ -108,8 +108,8 @@ object WidgetRenderer {
         val lunar = lunarDateFor()
         when (kind) {
             Kind.WEEKDAY -> drawWeekday(canvas, w, h, today.dayOfWeek, language, dark, size)
-            Kind.LUNAR -> drawLunar(context, canvas, w, h, lunar, size)
-            Kind.GREGORIAN -> drawGregorian(context, canvas, w, h, today, language, dark, size)
+            Kind.LUNAR -> drawLunar(context, canvas, w, h, lunar)
+            Kind.GREGORIAN -> drawGregorian(context, canvas, w, h, today, language, dark)
         }
         return bitmap
     }
@@ -135,27 +135,20 @@ object WidgetRenderer {
         drawCentred(canvas, paint, text, w / 2f, h * 0.52f)
     }
 
-    private fun drawLunar(context: Context, canvas: Canvas, w: Int, h: Int, lunar: LunarDate, size: Size) {
+    /**
+     * Lunar widget: month line small on top, day large below — the
+     * same stacked layout for Small (1×1, spec v0.9) and Medium
+     * (2×2), just drawn at the widget's own size.
+     */
+    private fun drawLunar(context: Context, canvas: Canvas, w: Int, h: Int, lunar: LunarDate) {
         val color = if (lunar.isRed) red() else green()
-        if (size == Size.SMALL) {
-            // Strip (spec v0.8): same content as Medium — month line
-            // and day — side by side instead of stacked.
-            val monthPaint = paint(notoBlackTypeface(context), color)
-            fit(monthPaint, lunar.monthText, w * 0.44f, h * 0.32f)
-            drawCentred(canvas, monthPaint, lunar.monthText, w * 0.24f, h * 0.52f)
-
-            val dayPaint = paint(notoBlackTypeface(context), color)
-            fit(dayPaint, lunar.dayText, w * 0.44f, h * 0.60f)
-            drawCentred(canvas, dayPaint, lunar.dayText, w * 0.70f, h * 0.52f)
-            return
-        }
         val paint = paint(notoBlackTypeface(context), color)
         // Month line, small at the top.
-        val monthSize = h * if (size == Size.BIG) 0.20f else 0.18f
+        val monthSize = h * 0.18f
         fit(paint, lunar.monthText, w * 0.92f, monthSize)
         drawCentred(canvas, paint, lunar.monthText, w / 2f, h * 0.22f)
         // Day, large below.
-        val daySize = h * if (size == Size.BIG) 0.58f else 0.52f
+        val daySize = h * 0.52f
         fit(paint, lunar.dayText, w * 0.92f, daySize)
         drawCentred(canvas, paint, lunar.dayText, w / 2f, h * 0.66f)
     }
@@ -163,8 +156,8 @@ object WidgetRenderer {
     /**
      * Gregorian widget, Design B (spec v0.6): no lunar day. The
      * weekday name (in the widget's chosen language) takes its place.
-     * Medium: weekday on top, big day, month/year below. Big: big
-     * day on the left, weekday + month/year stacked on the right.
+     * Same stacked layout for Small (1×1, spec v0.9) and Medium
+     * (2×2): weekday on top, big day, month/year below.
      */
     private fun drawGregorian(
         context: Context,
@@ -174,55 +167,22 @@ object WidgetRenderer {
         today: GregorianToday,
         language: WidgetLanguage,
         dark: Boolean,
-        size: Size,
     ) {
         val dayColor = if (today.isSunday) red() else green()
         val dayText = today.day.toString()
         val monthText = monthYearLabel(language, today.year, today.month)
         val weekdayText = weekdayName(language, today.dayOfWeek)
-        if (size == Size.SMALL) {
-            // Strip (spec v0.8): same content as Medium — weekday,
-            // day, month/year — with the big day on the left and
-            // weekday + month/year stacked on the right.
-            val dayPaint = paint(antonTypeface(context), dayColor)
-            fit(dayPaint, dayText, w * 0.30f, h * 0.75f)
-            drawCentred(canvas, dayPaint, dayText, w * 0.17f, h * 0.52f)
+        // Weekday, day, month label stacked underneath.
+        val weekdayPaint = paint(Typeface.DEFAULT, neutralColor(dark))
+        fit(weekdayPaint, weekdayText, w * 0.92f, h * 0.14f)
+        drawCentred(canvas, weekdayPaint, weekdayText, w / 2f, h * 0.18f)
 
-            val weekdayPaint = paint(Typeface.DEFAULT, neutralColor(dark))
-            fit(weekdayPaint, weekdayText, w * 0.60f, h * 0.26f)
-            drawCentred(canvas, weekdayPaint, weekdayText, w * 0.66f, h * 0.32f)
+        val dayPaint = paint(antonTypeface(context), dayColor)
+        fit(dayPaint, dayText, w * 0.92f, h * 0.48f)
+        drawCentred(canvas, dayPaint, dayText, w / 2f, h * 0.48f)
 
-            val monthPaint = paint(Typeface.DEFAULT, neutralColor(dark))
-            fit(monthPaint, monthText, w * 0.60f, h * 0.26f)
-            drawCentred(canvas, monthPaint, monthText, w * 0.66f, h * 0.70f)
-            return
-        }
-        if (size == Size.BIG) {
-            // Big day on the left, weekday + month/year on the right.
-            val dayPaint = paint(antonTypeface(context), dayColor)
-            fit(dayPaint, dayText, w * 0.48f, h * 0.85f)
-            drawCentred(canvas, dayPaint, dayText, w * 0.27f, h * 0.52f)
-
-            val weekdayPaint = paint(Typeface.DEFAULT, neutralColor(dark))
-            fit(weekdayPaint, weekdayText, w * 0.46f, h * 0.17f)
-            drawCentred(canvas, weekdayPaint, weekdayText, w * 0.72f, h * 0.36f)
-
-            val monthPaint = paint(Typeface.DEFAULT, neutralColor(dark))
-            fit(monthPaint, monthText, w * 0.46f, h * 0.17f)
-            drawCentred(canvas, monthPaint, monthText, w * 0.72f, h * 0.70f)
-        } else {
-            // Medium: weekday, day, month label stacked underneath.
-            val weekdayPaint = paint(Typeface.DEFAULT, neutralColor(dark))
-            fit(weekdayPaint, weekdayText, w * 0.92f, h * 0.14f)
-            drawCentred(canvas, weekdayPaint, weekdayText, w / 2f, h * 0.18f)
-
-            val dayPaint = paint(antonTypeface(context), dayColor)
-            fit(dayPaint, dayText, w * 0.92f, h * 0.48f)
-            drawCentred(canvas, dayPaint, dayText, w / 2f, h * 0.48f)
-
-            val monthPaint = paint(Typeface.DEFAULT, neutralColor(dark))
-            fit(monthPaint, monthText, w * 0.92f, h * 0.13f)
-            drawCentred(canvas, monthPaint, monthText, w / 2f, h * 0.82f)
-        }
+        val monthPaint = paint(Typeface.DEFAULT, neutralColor(dark))
+        fit(monthPaint, monthText, w * 0.92f, h * 0.13f)
+        drawCentred(canvas, monthPaint, monthText, w / 2f, h * 0.82f)
     }
 }
