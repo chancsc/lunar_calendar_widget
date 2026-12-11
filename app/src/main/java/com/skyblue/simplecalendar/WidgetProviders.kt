@@ -42,17 +42,26 @@ abstract class BaseWidgetProvider(
     }
 }
 
+class WeekdaySmallWidgetProvider :
+    BaseWidgetProvider(WidgetRenderer.Kind.WEEKDAY, WidgetRenderer.Size.SMALL)
+
 class WeekdayMediumWidgetProvider :
     BaseWidgetProvider(WidgetRenderer.Kind.WEEKDAY, WidgetRenderer.Size.MEDIUM)
 
 class WeekdayBigWidgetProvider :
     BaseWidgetProvider(WidgetRenderer.Kind.WEEKDAY, WidgetRenderer.Size.BIG)
 
+class LunarSmallWidgetProvider :
+    BaseWidgetProvider(WidgetRenderer.Kind.LUNAR, WidgetRenderer.Size.SMALL)
+
 class LunarMediumWidgetProvider :
     BaseWidgetProvider(WidgetRenderer.Kind.LUNAR, WidgetRenderer.Size.MEDIUM)
 
 class LunarBigWidgetProvider :
     BaseWidgetProvider(WidgetRenderer.Kind.LUNAR, WidgetRenderer.Size.BIG)
+
+class GregorianSmallWidgetProvider :
+    BaseWidgetProvider(WidgetRenderer.Kind.GREGORIAN, WidgetRenderer.Size.SMALL)
 
 class GregorianMediumWidgetProvider :
     BaseWidgetProvider(WidgetRenderer.Kind.GREGORIAN, WidgetRenderer.Size.MEDIUM)

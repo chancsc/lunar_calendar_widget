@@ -22,10 +22,13 @@ object WidgetUpdater {
     const val ACTION_MIDNIGHT_UPDATE = "com.skyblue.simplecalendar.ACTION_MIDNIGHT_UPDATE"
 
     private val ALL_PROVIDERS = listOf(
+        WeekdaySmallWidgetProvider::class.java,
         WeekdayMediumWidgetProvider::class.java,
         WeekdayBigWidgetProvider::class.java,
+        LunarSmallWidgetProvider::class.java,
         LunarMediumWidgetProvider::class.java,
         LunarBigWidgetProvider::class.java,
+        GregorianSmallWidgetProvider::class.java,
         GregorianMediumWidgetProvider::class.java,
         GregorianBigWidgetProvider::class.java,
     )
@@ -66,6 +69,7 @@ object WidgetUpdater {
         val manager = AppWidgetManager.getInstance(context)
         val out = mutableListOf<WidgetLanguage>()
         for (provider in listOf(
+            WeekdaySmallWidgetProvider::class.java,
             WeekdayMediumWidgetProvider::class.java,
             WeekdayBigWidgetProvider::class.java,
         )) {
@@ -79,19 +83,36 @@ object WidgetUpdater {
     }
 
     fun kindAndSizeFor(provider: Class<*>): Pair<WidgetRenderer.Kind, WidgetRenderer.Size> =
-        when (provider) {
-            WeekdayMediumWidgetProvider::class.java ->
+        kindAndSizeForProviderName(provider.name)
+
+    /**
+     * Kind + size for a provider class name. Used by the config
+     * screen, which only has the provider's class name from the
+     * widget info — the old minWidth heuristic misclassifies Small
+     * (a 2×1 Small is as wide as a Medium strip), so the size must
+     * come from the provider class itself.
+     */
+    fun kindAndSizeForProviderName(className: String): Pair<WidgetRenderer.Kind, WidgetRenderer.Size> =
+        when (className) {
+            WeekdaySmallWidgetProvider::class.java.name ->
+                WidgetRenderer.Kind.WEEKDAY to WidgetRenderer.Size.SMALL
+            WeekdayMediumWidgetProvider::class.java.name ->
                 WidgetRenderer.Kind.WEEKDAY to WidgetRenderer.Size.MEDIUM
-            WeekdayBigWidgetProvider::class.java ->
+            WeekdayBigWidgetProvider::class.java.name ->
                 WidgetRenderer.Kind.WEEKDAY to WidgetRenderer.Size.BIG
-            LunarMediumWidgetProvider::class.java ->
+            LunarSmallWidgetProvider::class.java.name ->
+                WidgetRenderer.Kind.LUNAR to WidgetRenderer.Size.SMALL
+            LunarMediumWidgetProvider::class.java.name ->
                 WidgetRenderer.Kind.LUNAR to WidgetRenderer.Size.MEDIUM
-            LunarBigWidgetProvider::class.java ->
+            LunarBigWidgetProvider::class.java.name ->
                 WidgetRenderer.Kind.LUNAR to WidgetRenderer.Size.BIG
-            GregorianMediumWidgetProvider::class.java ->
+            GregorianSmallWidgetProvider::class.java.name ->
+                WidgetRenderer.Kind.GREGORIAN to WidgetRenderer.Size.SMALL
+            GregorianMediumWidgetProvider::class.java.name ->
                 WidgetRenderer.Kind.GREGORIAN to WidgetRenderer.Size.MEDIUM
-            else ->
+            GregorianBigWidgetProvider::class.java.name ->
                 WidgetRenderer.Kind.GREGORIAN to WidgetRenderer.Size.BIG
+            else -> throw IllegalArgumentException("Unknown widget provider: $className")
         }
 
     fun scheduleMidnightUpdate(context: Context) {

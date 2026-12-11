@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview for the Weekday widget (Small). Sample day:
+     Thursday 16 Jan 2025 — the Small widget shows the short weekday
+     name, so the preview shows "Thu". -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="4dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Thu"
+        android:textSize="28sp"
+        android:textColor="?android:attr/textColorPrimary" />
+</LinearLayout>

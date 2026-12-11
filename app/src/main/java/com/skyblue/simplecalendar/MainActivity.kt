@@ -153,10 +153,13 @@ class MainActivity : ComponentActivity() {
         val manager = AppWidgetManager.getInstance(this)
         val out = mutableListOf<WidgetEntry>()
         val providers = listOf(
+            WeekdaySmallWidgetProvider::class.java to "Weekday",
             WeekdayMediumWidgetProvider::class.java to "Weekday",
             WeekdayBigWidgetProvider::class.java to "Weekday",
+            LunarSmallWidgetProvider::class.java to "Lunar",
             LunarMediumWidgetProvider::class.java to "Lunar",
             LunarBigWidgetProvider::class.java to "Lunar",
+            GregorianSmallWidgetProvider::class.java to "Gregorian",
             GregorianMediumWidgetProvider::class.java to "Gregorian",
             GregorianBigWidgetProvider::class.java to "Gregorian",
         )
@@ -174,7 +177,11 @@ class MainActivity : ComponentActivity() {
                     appWidgetId = id,
                     kind = kind,
                     size = size,
-                    label = "$name — ${if (size == WidgetRenderer.Size.BIG) "Big" else "Medium"}",
+                    label = "$name — ${when (size) {
+                        WidgetRenderer.Size.SMALL -> "Small"
+                        WidgetRenderer.Size.MEDIUM -> "Medium"
+                        WidgetRenderer.Size.BIG -> "Big"
+                    }}",
                     languageText = languageText,
                 )
             }

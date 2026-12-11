@@ -98,20 +98,16 @@ abstract class BaseConfigActivity(
                         onClick = {
                             WidgetPrefs.setLanguage(this@BaseConfigActivity, appWidgetId, selected)
                             val manager = AppWidgetManager.getInstance(this@BaseConfigActivity)
-                            val (kindResolved, size) = WidgetUpdater.kindAndSizeFor(
-                                when (kind) {
-                                    WidgetRenderer.Kind.WEEKDAY -> WeekdayMediumWidgetProvider::class.java
-                                    else -> GregorianMediumWidgetProvider::class.java
-                                },
-                            )
-                            // Size comes from the provider that owns
-                            // this widget id, not from a fixed class:
-                            // re-read it from the widget info.
+                            // Size comes from the provider class that
+                            // owns this widget id, not from minWidth:
+                            // a 2×1 Small is as wide as a Medium strip.
                             val info = manager.getAppWidgetInfo(appWidgetId)
-                            val actualSize = if (info != null && info.minWidth >= 200) {
-                                WidgetRenderer.Size.BIG
+                            val (kindResolved, actualSize) = if (info != null) {
+                                WidgetUpdater.kindAndSizeForProviderName(info.provider.className)
                             } else {
-                                WidgetRenderer.Size.MEDIUM
+                                // Widget info missing: kind from this
+                                // config screen, Medium size.
+                                kind to WidgetRenderer.Size.MEDIUM
                             }
                             WidgetUpdater.updateWidget(
                                 this@BaseConfigActivity, manager, appWidgetId,

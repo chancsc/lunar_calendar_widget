@@ -50,6 +50,17 @@
 
         <!-- Weekday widgets -->
         <receiver
+            android:name=".WeekdaySmallWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_weekday_small_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/weekday_small" />
+        </receiver>
+        <receiver
             android:name=".WeekdayMediumWidgetProvider"
             android:exported="true"
             android:label="@string/widget_weekday_medium_label">
@@ -74,6 +85,17 @@
 
         <!-- Lunar widgets -->
         <receiver
+            android:name=".LunarSmallWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_lunar_small_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/lunar_small" />
+        </receiver>
+        <receiver
             android:name=".LunarMediumWidgetProvider"
             android:exported="true"
             android:label="@string/widget_lunar_medium_label">
@@ -97,6 +119,17 @@
         </receiver>
 
         <!-- Gregorian widgets -->
+        <receiver
+            android:name=".GregorianSmallWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_gregorian_small_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/gregorian_small" />
+        </receiver>
         <receiver
             android:name=".GregorianMediumWidgetProvider"
             android:exported="true"

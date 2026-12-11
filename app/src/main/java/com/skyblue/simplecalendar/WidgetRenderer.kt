@@ -24,7 +24,7 @@ object WidgetRenderer {
     const val RED = "#F5260F"
 
     enum class Kind { WEEKDAY, LUNAR, GREGORIAN }
-    enum class Size { MEDIUM, BIG }
+    enum class Size { SMALL, MEDIUM, BIG }
 
     private var anton: Typeface? = null
     private var notoBlack: Typeface? = null
@@ -107,19 +107,27 @@ object WidgetRenderer {
         val today = gregorianToday()
         val lunar = lunarDateFor()
         when (kind) {
-            Kind.WEEKDAY -> drawWeekday(canvas, w, h, today.dayOfWeek, language, dark)
+            Kind.WEEKDAY -> drawWeekday(canvas, w, h, today.dayOfWeek, language, dark, size)
             Kind.LUNAR -> drawLunar(context, canvas, w, h, lunar, size)
             Kind.GREGORIAN -> drawGregorian(context, canvas, w, h, today, language, dark, size)
         }
         return bitmap
     }
 
-    /** Weekday widget: one line only, in the chosen language (spec v0.5). */
+    /**
+     * Weekday widget: one line only, in the chosen language (spec
+     * v0.5). Small (spec v0.8) is a 1×1 square, so it shows the
+     * short weekday name instead of the full one.
+     */
     private fun drawWeekday(
         canvas: Canvas, w: Int, h: Int, dayOfWeek: Int,
-        language: WidgetLanguage, dark: Boolean,
+        language: WidgetLanguage, dark: Boolean, size: Size,
     ) {
-        val text = weekdayName(language, dayOfWeek)
+        val text = if (size == Size.SMALL) {
+            shortWeekdayName(language, dayOfWeek)
+        } else {
+            weekdayName(language, dayOfWeek)
+        }
         val paint = paint(Typeface.DEFAULT, neutralColor(dark))
         // One line in a short strip (spec v0.7: 1 row tall), so size
         // the text to the height; fit() shrinks it if it is too wide.
@@ -129,6 +137,18 @@ object WidgetRenderer {
 
     private fun drawLunar(context: Context, canvas: Canvas, w: Int, h: Int, lunar: LunarDate, size: Size) {
         val color = if (lunar.isRed) red() else green()
+        if (size == Size.SMALL) {
+            // Strip (spec v0.8): same content as Medium — month line
+            // and day — side by side instead of stacked.
+            val monthPaint = paint(notoBlackTypeface(context), color)
+            fit(monthPaint, lunar.monthText, w * 0.44f, h * 0.32f)
+            drawCentred(canvas, monthPaint, lunar.monthText, w * 0.24f, h * 0.52f)
+
+            val dayPaint = paint(notoBlackTypeface(context), color)
+            fit(dayPaint, lunar.dayText, w * 0.44f, h * 0.60f)
+            drawCentred(canvas, dayPaint, lunar.dayText, w * 0.70f, h * 0.52f)
+            return
+        }
         val paint = paint(notoBlackTypeface(context), color)
         // Month line, small at the top.
         val monthSize = h * if (size == Size.BIG) 0.20f else 0.18f
@@ -160,6 +180,23 @@ object WidgetRenderer {
         val dayText = today.day.toString()
         val monthText = monthYearLabel(language, today.year, today.month)
         val weekdayText = weekdayName(language, today.dayOfWeek)
+        if (size == Size.SMALL) {
+            // Strip (spec v0.8): same content as Medium — weekday,
+            // day, month/year — with the big day on the left and
+            // weekday + month/year stacked on the right.
+            val dayPaint = paint(antonTypeface(context), dayColor)
+            fit(dayPaint, dayText, w * 0.30f, h * 0.75f)
+            drawCentred(canvas, dayPaint, dayText, w * 0.17f, h * 0.52f)
+
+            val weekdayPaint = paint(Typeface.DEFAULT, neutralColor(dark))
+            fit(weekdayPaint, weekdayText, w * 0.60f, h * 0.26f)
+            drawCentred(canvas, weekdayPaint, weekdayText, w * 0.66f, h * 0.32f)
+
+            val monthPaint = paint(Typeface.DEFAULT, neutralColor(dark))
+            fit(monthPaint, monthText, w * 0.60f, h * 0.26f)
+            drawCentred(canvas, monthPaint, monthText, w * 0.66f, h * 0.70f)
+            return
+        }
         if (size == Size.BIG) {
             // Big day on the left, weekday + month/year on the right.
             val dayPaint = paint(antonTypeface(context), dayColor)

@@ -42,6 +42,18 @@ private val WEEKDAYS_ZH = arrayOf(
     "星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六",
 )
 
+// Short weekday names for the Small Weekday widget (1×1, spec v0.8):
+// EN 3-letter, MS standard Malaysian abbreviations, ZH single character.
+private val WEEKDAYS_SHORT_EN = arrayOf(
+    "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat",
+)
+private val WEEKDAYS_SHORT_MS = arrayOf(
+    "Aha", "Isn", "Sel", "Rab", "Kha", "Jum", "Sab",
+)
+private val WEEKDAYS_SHORT_ZH = arrayOf(
+    "日", "一", "二", "三", "四", "五", "六",
+)
+
 private val MONTHS_EN = arrayOf(
     "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December",
@@ -61,6 +73,13 @@ fun weekdayName(language: WidgetLanguage, dayOfWeek: Int): String = when (langua
     WidgetLanguage.ENGLISH -> WEEKDAYS_EN[dayOfWeek - 1]
     WidgetLanguage.MALAY -> WEEKDAYS_MS[dayOfWeek - 1]
     WidgetLanguage.CHINESE -> WEEKDAYS_ZH[dayOfWeek - 1]
+}
+
+/** Short weekday name for the Small Weekday widget (spec v0.8). */
+fun shortWeekdayName(language: WidgetLanguage, dayOfWeek: Int): String = when (language) {
+    WidgetLanguage.ENGLISH -> WEEKDAYS_SHORT_EN[dayOfWeek - 1]
+    WidgetLanguage.MALAY -> WEEKDAYS_SHORT_MS[dayOfWeek - 1]
+    WidgetLanguage.CHINESE -> WEEKDAYS_SHORT_ZH[dayOfWeek - 1]
 }
 
 /**
