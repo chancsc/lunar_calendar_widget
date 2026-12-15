@@ -6,6 +6,14 @@ A widget app built for my father.
 
 ![Simple Calendar widgets on the home screen](docs/home-screen.jpg)
 
+## Download
+
+**[Download Simple Calendar v1.0.0 (APK)](https://github.com/chancsc/lunar_calendar_widget/releases/download/v1.0.0/simple-calendar-v1.0.0.apk)**
+
+This is only a development build — the app installs as "Simple Calendar Dev" and is meant for testing. There is no Play Store release yet. Download the APK, open it on your phone, and allow installing from your browser or files app if asked.
+
+All versions are on the [Releases page](https://github.com/chancsc/lunar_calendar_widget/releases).
+
 ## Widgets
 
 | Widget | Small | Medium |
